@@ -51,10 +51,10 @@ print("\nMissing Percentage:")
 print(df.isnull().mean() * 100)
 
 # Remove rows containing missing values
-# df.dropna(inplace=True)
+df.dropna(inplace=True)
 
 # Remove columns containing missing values
-# df.dropna(axis=1, inplace=True)
+df.dropna(axis=1, inplace=True)
 
 # Fill numerical columns with median
 df["Age"] = df["Age"].fillna(df["Age"].median())
