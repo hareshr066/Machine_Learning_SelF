@@ -70,3 +70,57 @@ print("Accuracy:", accuracy)
 # Detailed evaluation
 print(confusion_matrix(y_test, y_pred))
 print(classification_report(y_test, y_pred))
+
+
+#===============================================================================
+# this is the exp 2 that is using the KNN algorithm !
+
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score
+
+# Create KNN model
+knn = KNeighborsClassifier(n_neighbors=3)
+
+# Train KNN
+knn.fit(X_train, y_train)
+
+# Predict
+knn_pred = knn.predict(X_test)
+
+# Evaluate
+knn_accuracy = accuracy_score(y_test, knn_pred)
+
+print("Logistic Regression:", accuracy_score(y_test, y_pred))
+print("KNN Accuracy:", knn_accuracy)
+
+# Predict a new flower using KNN
+new_flower = [[5.1, 3.5, 1.4, 0.2]]
+
+prediction = knn.predict(new_flower)
+
+print("Predicted flower:", iris.target_names[prediction[0]])
+
+# ======================================================================================
+
+# comparision of the KNN and logistic regression
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score
+
+# Train KNN model
+knn = KNeighborsClassifier(n_neighbors=3)
+knn.fit(X_train, y_train)
+
+# Predictions
+knn_pred = knn.predict(X_test)
+
+# Compare models
+print("Logistic Regression:", accuracy_score(y_test, y_pred))
+print("KNN:", accuracy_score(y_test, knn_pred))
+
+# Predict a new flower
+new_flower = [[5.1, 3.5, 1.4, 0.2]]
+prediction = knn.predict(new_flower)
+
+print("Flower:", iris.target_names[prediction[0]])
+
+
